@@ -1,0 +1,18 @@
+{
+  "name": "obelisk-website",
+  "main": "cloudflare/worker.mjs",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  // The zone redirect rule sends www requests to the apex before the Worker runs.
+  "routes": [
+    { "pattern": "obelisk.me", "custom_domain": true },
+    { "pattern": "www.obelisk.me", "custom_domain": true }
+  ],
+  "build": { "command": "npm run sitebuild && node cloudflare/prepare-assets.mjs" },
+  "assets": {
+    "directory": ".wrangler/site",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/simulator/transit/trips"]
+  }
+}
